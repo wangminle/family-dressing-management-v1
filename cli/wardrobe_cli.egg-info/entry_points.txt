@@ -1,0 +1,2 @@
+[console_scripts]
+wardrobe = wardrobe.main:app

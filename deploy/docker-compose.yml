@@ -1,0 +1,23 @@
+services:
+  wardrobe-api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: home-wardrobe-api
+    restart: unless-stopped
+    ports:
+      - "${WARDROBE_BIND:-127.0.0.1:8100}:8100"
+    volumes:
+      - ${WARDROBE_DATA_DIR:-../backend/data}:/data
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////data/wardrobe.db
+      DATA_DIR: /data
+      PORT: "8100"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

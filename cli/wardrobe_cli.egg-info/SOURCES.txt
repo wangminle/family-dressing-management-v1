@@ -1,0 +1,11 @@
+pyproject.toml
+wardrobe/__init__.py
+wardrobe/client.py
+wardrobe/doctor.py
+wardrobe/main.py
+wardrobe_cli.egg-info/PKG-INFO
+wardrobe_cli.egg-info/SOURCES.txt
+wardrobe_cli.egg-info/dependency_links.txt
+wardrobe_cli.egg-info/entry_points.txt
+wardrobe_cli.egg-info/requires.txt
+wardrobe_cli.egg-info/top_level.txt
